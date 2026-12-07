@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetTrack - Sistem Informasi Pengelolaan Instalasi WiFi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login Page -->
+  <div class="login-page" id="loginPage">
+    <div class="login-background">
+      <div class="login-shape shape-1"></div>
+      <div class="login-shape shape-2"></div>
+      <div class="login-shape shape-3"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="logo-icon-large">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <circle cx="12" cy="20" r="1"/>
+            </svg>
+          </div>
+          <h1>NetTrack</h1>
+          <p>Sistem Informasi Pengelolaan Instalasi WiFi</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label>Username</label>
+            <div class="input-with-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input type="text" id="loginUsername" placeholder="Masukkan username" required autocomplete="username">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-with-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input type="password" id="loginPassword" placeholder="Masukkan password" required autocomplete="current-password">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-login">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            Masuk ke Sistem
+          </button>
+        </form>
+        <div class="login-demo">
+          <p>Akun Demo:</p>
+          <div class="demo-accounts">
+            <div class="demo-card" data-username="master" data-password="master123">
+              <div class="demo-icon">👑</div>
+              <div class="demo-info">
+                <strong>Master Admin</strong>
+                <span>master / master123</span>
+              </div>
+            </div>
+            <div class="demo-card" data-username="cs" data-password="cs123">
+              <div class="demo-icon">🎧</div>
+              <div class="demo-info">
+                <strong>Admin CS</strong>
+                <span>cs / cs123</span>
+              </div>
+            </div>
+            <div class="demo-card" data-username="teknisi" data-password="teknisi123">
+              <div class="demo-icon">🔧</div>
+              <div class="demo-info">
+                <strong>Teknisi</strong>
+                <span>teknisi / teknisi123</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-container" id="appContainer" style="display: none;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <circle cx="12" cy="20" r="1"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <h1>NetTrack</h1>
+            <p>Sistem Informasi WiFi</p>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-section">
+          <div class="nav-section-title">DASHBOARD</div>
+          <a href="#" class="nav-item active" data-view="dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-section" id="navPelanggan">
+          <div class="nav-section-title">PELANGGAN</div>
+          <a href="#" class="nav-item" data-view="pelanggan">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Data Pelanggan</span>
+          </a>
+          <a href="#" class="nav-item" data-view="paket">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+            <span>Paket Internet</span>
+          </a>
+          <a href="#" class="nav-item" data-view="prospek">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Prospek Penjualan</span>
+          </a>
+        </div>
+
+        <div class="nav-section" id="navOperasional">
+          <div class="nav-section-title">OPERASIONAL</div>
+          <a href="#" class="nav-item" data-view="instalasi">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <circle cx="12" cy="20" r="1"/>
+            </svg>
+            <span>Instalasi</span>
+          </a>
+          <a href="#" class="nav-item" data-view="maintenance">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+            <span>Pemeliharaan</span>
+          </a>
+          <a href="#" class="nav-item" data-view="sla">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>SLA</span>
+          </a>
+        </div>
+
+        <div class="nav-section" id="navInventaris">
+          <div class="nav-section-title">INVENTARIS</div>
+          <a href="#" class="nav-item" data-view="inventory">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+            <span>Data Barang</span>
+          </a>
+          <a href="#" class="nav-item" data-view="barang-masuk">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="17 11 12 6 7 11"/>
+              <polyline points="17 18 12 13 7 18"/>
+            </svg>
+            <span>Barang Masuk</span>
+          </a>
+          <a href="#" class="nav-item" data-view="barang-keluar">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="7 13 12 18 17 13"/>
+              <polyline points="7 6 12 11 17 6"/>
+            </svg>
+            <span>Barang Keluar</span>
+          </a>
+          <a href="#" class="nav-item" data-view="stok-history">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Riwayat Stok</span>
+          </a>
+        </div>
+
+        <div class="nav-section" id="navLaporan">
+          <div class="nav-section-title">LAPORAN</div>
+          <a href="#" class="nav-item" data-view="laporan">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <span>Semua Laporan</span>
+          </a>
+        </div>
+
+        <div class="nav-section" id="navPengaturan">
+          <div class="nav-section-title">SISTEM</div>
+          <a href="#" class="nav-item" data-view="users">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Pengguna</span>
+          </a>
+          <a href="#" class="nav-item" data-view="settings">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>Pengaturan</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">M</div>
+          <div class="user-details">
+            <p class="user-name" id="userName">Master Admin</p>
+            <p class="user-role" id="userRole">Master Admin</p>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="app.logout()" title="Keluar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSubtitle">Ringkasan sistem</p>
+          </div>
+          <div class="header-actions">
+            <span class="badge badge-online">
+              <span class="pulse"></span>
+              Online
+            </span>
+          </div>
+        </div>
+        <div class="stats-grid" id="dashboardStats"></div>
+        <div class="recent-section">
+          <div class="section-header">
+            <h3>Aktivitas Terbaru</h3>
+          </div>
+          <div class="table-container">
+            <table id="recent-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Informasi</th>
+                  <th>Tanggal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pelanggan -->
+      <section class="view" id="view-pelanggan">
+        <div class="page-header">
+          <div>
+            <h2>Data Pelanggan</h2>
+            <p>Kelola data pelanggan WiFi</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('pelanggan')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Pelanggan
+          </button>
+        </div>
+        <div class="table-container">
+          <table id="pelanggan-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>No. HP</th>
+                <th>Alamat</th>
+                <th>Paket</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Paket -->
+      <section class="view" id="view-paket">
+        <div class="page-header">
+          <div>
+            <h2>Paket Internet</h2>
+            <p>Kelola paket layanan internet</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('paket')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Paket
+          </button>
+        </div>
+        <div class="table-container">
+          <table id="paket-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama Paket</th>
+                <th>Kecepatan</th>
+                <th>Harga</th>
+                <th>Deskripsi</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Prospek -->
+      <section class="view" id="view-prospek">
+        <div class="page-header">
+          <div>
+            <h2>Prospek Penjualan</h2>
+            <p>Kelola calon pelanggan</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('prospek')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Prospek
+          </button>
+        </div>
+        <div class="filter-bar">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="prospek-search" placeholder="Cari nama prospek..." oninput="app.filterProspek()">
+          </div>
+          <select id="prospek-filter-status" onchange="app.filterProspek()">
+            <option value="">Semua Status</option>
+            <option value="Prospek Baru">Prospek Baru</option>
+            <option value="Dihubungi">Dihubungi</option>
+            <option value="Tertarik">Tertarik</option>
+            <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+            <option value="Berhasil">Berhasil</option>
+            <option value="Gagal">Gagal</option>
+          </select>
+        </div>
+        <div class="table-container">
+          <table id="prospek-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>No. WA</th>
+                <th>Alamat</th>
+                <th>Paket</th>
+                <th>Sales</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Instalasi -->
+      <section class="view" id="view-instalasi">
+        <div class="page-header">
+          <div>
+            <h2>Data Instalasi</h2>
+            <p>Kelola data pemasangan WiFi</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('instalasi')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Instalasi
+          </button>
+        </div>
+        <div class="table-container">
+          <table id="instalasi-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pelanggan</th>
+                <th>Teknisi</th>
+                <th>Tanggal</th>
+                <th>Alamat</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Maintenance -->
+      <section class="view" id="view-maintenance">
+        <div class="page-header">
+          <div>
+            <h2>Pemeliharaan</h2>
+            <p>Kelola laporan gangguan dan penanganan</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('maintenance')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Laporan
+          </button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="maint-total">0</h3><p>Total Laporan</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="maint-menunggu">0</h3><p>Menunggu</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="maint-dijadwalkan">0</h3><p>Dijadwalkan</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="maint-diproses">0</h3><p>Sedang Diproses</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="maint-selesai">0</h3><p>Selesai</p></div>
+          </div>
+        </div>
+        <div class="table-container">
+          <table id="maintenance-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pelanggan</th>
+                <th>Jenis Gangguan</th>
+                <th>Tanggal</th>
+                <th>Prioritas</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLA -->
+      <section class="view" id="view-sla">
+        <div class="page-header">
+          <div>
+            <h2>SLA Management</h2>
+            <p>Monitor Service Level Agreement</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="sla-total">0</h3><p>Total Tiket</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="sla-memenuhi">0</h3><p>Memenuhi SLA</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="sla-hampir">0</h3><p>Hampir Lewat</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+              </svg>
+            </div>
+            <div class="stat-info"><h3 id="sla-lewat">0</h3><p>Lewat Batas</p></div>
+          </div>
+        </div>
+        <div class="table-container">
+          <table id="sla-table">
+            <thead>
+              <tr>
+                <th>ID Tiket</th>
+                <th>Pelanggan</th>
+                <th>Jenis Gangguan</th>
+                <th>Prioritas</th>
+                <th>Target Respons</th>
+                <th>Target Selesai</th>
+                <th>Status SLA</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Inventory -->
+      <section class="view" id="view-inventory">
+        <div class="page-header">
+          <div>
+            <h2>Data Barang</h2>
+            <p>Kelola inventaris peralatan jaringan</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('inventory')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Barang
+          </button>
+        </div>
+        <div class="filter-bar">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="inventory-search" placeholder="Cari nama barang..." oninput="app.filterInventory()">
+          </div>
+          <select id="inventory-filter-kategori" onchange="app.filterInventory()">
+            <option value="">Semua Kategori</option>
+            <option value="ONU/ONT">ONU/ONT</option>
+            <option value="Router">Router</option>
+            <option value="Kabel Fiber">Kabel Fiber Optik</option>
+            <option value="Patch Cord">Patch Cord</option>
+            <option value="Splitter">Splitter</option>
+            <option value="Konektor">Konektor</option>
+            <option value="ODP">ODP</option>
+            <option value="Peralatan">Peralatan Teknisi</option>
+          </select>
+        </div>
+        <div class="table-container">
+          <table id="inventory-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Kode</th>
+                <th>Nama Barang</th>
+                <th>Kategori</th>
+                <th>Merek</th>
+                <th>Stok</th>
+                <th>Satuan</th>
+                <th>Lokasi</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Barang Masuk -->
+      <section class="view" id="view-barang-masuk">
+        <div class="page-header">
+          <div>
+            <h2>Barang Masuk</h2>
+            <p>Catat penerimaan barang inventaris</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('barang-masuk')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Barang Masuk
+          </button>
+        </div>
+        <div class="table-container">
+          <table id="barang-masuk-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Barang</th>
+                <th>Jumlah</th>
+                <th>Tanggal</th>
+                <th>Supplier</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Barang Keluar -->
+      <section class="view" id="view-barang-keluar">
+        <div class="page-header">
+          <div>
+            <h2>Barang Keluar</h2>
+            <p>Catat penggunaan barang untuk pekerjaan</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('barang-keluar')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Barang Keluar
+          </button>
+        </div>
+        <div class="table-container">
+          <table id="barang-keluar-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Barang</th>
+                <th>Jumlah</th>
+                <th>Tanggal</th>
+                <th>Pekerjaan</th>
+                <th>Teknisi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Stok History -->
+      <section class="view" id="view-stok-history">
+        <div class="page-header">
+          <div>
+            <h2>Riwayat Stok</h2>
+            <p>Monitor perubahan stok barang</p>
+          </div>
+        </div>
+        <div class="table-container">
+          <table id="stok-history-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Barang</th>
+                <th>Jenis</th>
+                <th>Jumlah</th>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Laporan -->
+      <section class="view" id="view-laporan">
+        <div class="page-header">
+          <div>
+            <h2>Laporan</h2>
+            <p>Lihat dan cetak laporan sistem</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" onclick="window.print()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Cetak Laporan
+            </button>
+          </div>
+        </div>
+        <div class="report-summary" id="laporan-summary"></div>
+        <div id="laporan-tables"></div>
+      </section>
+
+      <!-- Users -->
+      <section class="view" id="view-users">
+        <div class="page-header">
+          <div>
+            <h2>Pengguna dan Hak Akses</h2>
+            <p>Kelola akun pengguna sistem</p>
+          </div>
+          <button class="btn btn-primary" onclick="app.openModal('user')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Tambah Pengguna
+          </button>
+        </div>
+        <div class="table-container">
+          <table id="users-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Tanggal Dibuat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="view" id="view-settings">
+        <div class="page-header">
+          <div>
+            <h2>Pengaturan Aplikasi</h2>
+            <p>Konfigurasi sistem</p>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-card">
+            <h4>SLA - Prioritas Rendah</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Target Respons (jam)</label>
+                <input type="number" id="sla-rendah-respons" value="4">
+              </div>
+              <div class="form-group">
+                <label>Target Penyelesaian (jam)</label>
+                <input type="number" id="sla-rendah-selesai" value="24">
+              </div>
+            </div>
+          </div>
+          <div class="setting-card">
+            <h4>SLA - Prioritas Sedang</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Target Respons (jam)</label>
+                <input type="number" id="sla-sedang-respons" value="2">
+              </div>
+              <div class="form-group">
+                <label>Target Penyelesaian (jam)</label>
+                <input type="number" id="sla-sedang-selesai" value="12">
+              </div>
+            </div>
+          </div>
+          <div class="setting-card">
+            <h4>SLA - Prioritas Tinggi</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Target Respons (jam)</label>
+                <input type="number" id="sla-tinggi-respons" value="0.5">
+              </div>
+              <div class="form-group">
+                <label>Target Penyelesaian (jam)</label>
+                <input type="number" id="sla-tinggi-selesai" value="4">
+              </div>
+            </div>
+          </div>
+          <div class="setting-actions">
+            <button class="btn btn-primary" onclick="app.saveSettings()">Simpan Pengaturan</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Tambah Data</h3>
+        <button class="modal-close" onclick="app.closeModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="modal-form">
+          <div id="modal-form-content"></div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
